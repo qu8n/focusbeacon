@@ -65,6 +65,9 @@
     "thinking-orbs": "^0.2.0"
   },
   "overrides": {
+    "@typescript-eslint/typescript-estree": {
+      "minimatch": "11.0.8"
+    },
     "eslint-config-next": {
       "@typescript-eslint/parser": "7.18.0"
     },
@@ -73,7 +76,10 @@
     "js-yaml": "4.3.2",
     "postcss": "8.5.23",
     "postcss-selector-parser": "6.1.5",
-    "sharp": "^0.35.5"
+    "sharp": "^0.35.5",
+    "sucrase": {
+      "glob": "14.0.6"
+    }
   },
   "devDependencies": {
     "@playwright/test": "^1.62.0",
