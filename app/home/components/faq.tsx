@@ -43,8 +43,8 @@ const faq: { question: string; answer: string | ReactNode }[] = [
     question: "What is your privacy policy?",
     answer: (
       <p>
-        Focusbeacon does not store nor sell your personal data. Please refer to
-        our{" "}
+        Focusbeacon does not sell your personal data, and stores only a few
+        details about your account. Please refer to our{" "}
         <LinkInternal href="/privacy" className="underline">
           Privacy page
         </LinkInternal>{" "}

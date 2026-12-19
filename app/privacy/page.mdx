@@ -5,18 +5,28 @@ import { ScrollToTop } from "@/hooks/use-scroll-to-top"
 
 <br className="mt-6" />
 
-Focusbeacon does not store nor sell your personal data.
+Focusbeacon does not sell your personal data.
 
-Signing in to Focusbeacon is done through the official Focusmate website, ensuring your password is never shared with us.
+You sign in to Focusbeacon through the official Focusmate website. Your Focusmate password is never shared with us.
 
-The only data we use are those made available to us by the official <LinkExternal href="https://www.focusmate.com/blog/focusmate-public-api/" openInNewTab>Focusmate API</LinkExternal>. The majority of your Focusmate data points is pulled live when you visit Focusbeacon and not stored in our database.
+Most of the data we use comes from the official <LinkExternal href="https://www.focusmate.com/blog/focusmate-public-api/" openInNewTab>Focusmate API</LinkExternal>. Your Focusmate profile (such as your name, photo, and the date you joined Focusmate) and your session history are pulled live from Focusmate when you visit Focusbeacon. They are cached on our server for about a minute to keep pages fast. Only the fields listed below are saved to our database.
 
-Here is the data we store and why:
+Here is the data we store in our database and why:
 
-- Your Focusmate ID (a unique, non-identifiable random string): a common practice for database management.
-- Your time zone & total session count: lets us understand the overall user demographics of Focusbeacon for new feature development.
-- Your current daily streak: for our upcoming leaderboard feature that privately lets you know where you stand among other Focusbeacon users.
+- Your Focusmate user ID (a random string, not your name or email): to tell users apart.
+- Your Focusmate access token, encrypted: to fetch your Focusmate data when you visit. It gives read access to your Focusmate data, not your password.
+- A session ID, also kept in a cookie in your browser: to keep you signed in. Signing out deletes it from our database.
+- Your time zone and total session count: to understand our users as a whole when we plan new features.
+- Your current daily streak: to celebrate with you when it grows.
+- Your weekly goal, if you set one, and whether it counts sessions or hours: to show your progress toward it.
+- The date you first signed in: a standard record of when your account was created.
 
-What's more, Focusbeacon is an <LinkExternal href="https://github.com/qu8n/focusbeacon" openInNewTab>open-source project</LinkExternal>, meaning anyone can inspect the code that runs this website, ensuring transparency.
+None of this includes your name, email, or photo. A row in our database is just a random ID and a few numbers, so it doesn't show who you are.
+
+Your choice of which day starts the week is saved only in your browser.
+
+We do not use analytics or tracking tools.
+
+Focusbeacon is an <LinkExternal href="https://github.com/qu8n/focusbeacon" openInNewTab>open-source project</LinkExternal>. Anyone can read the code that runs this website.
 
 export default ({ children }) => <div className="prose">{children}</div>
