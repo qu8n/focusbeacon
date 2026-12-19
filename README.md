@@ -26,7 +26,6 @@
 - **FastAPI** for the REST API
 - **Supabase** for the PostgreSQL database
 - **Vercel** for hosting
-- **PostHog** for logging
 
 **Frontend**
 
