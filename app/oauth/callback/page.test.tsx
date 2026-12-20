@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
-import { render, screen, waitFor } from "@testing-library/react"
+import { act, render, screen, waitFor } from "@testing-library/react"
 import React from "react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
@@ -12,6 +12,12 @@ vi.mock("next/navigation", () => ({
 }))
 
 import Callback from "@/app/oauth/callback/page"
+import { useGetSigninStatus } from "@/hooks/use-get-signin-status"
+
+function SigninStatusObserver() {
+  useGetSigninStatus()
+  return null
+}
 
 let client: QueryClient
 
@@ -80,6 +86,36 @@ describe("a successful callback", () => {
     await waitFor(() =>
       expect(client.getQueryData(["signinStatus"])).toBe(true)
     )
+  })
+
+  it("keeps the session when the mount-time check answers late", async () => {
+    let answerSigninStatus: (response: Response) => void = () => {}
+    const fetchMock = vi.fn((url: string) =>
+      url === "/api/py/signin-status"
+        ? new Promise<Response>((resolve) => {
+            answerSigninStatus = resolve
+          })
+        : Promise.resolve({ ok: true, status: 200 } as Response)
+    )
+    vi.stubGlobal("fetch", fetchMock)
+    searchParams = new URLSearchParams({ code: "auth-code", state: "nonce" })
+    client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+
+    render(
+      <QueryClientProvider client={client}>
+        <SigninStatusObserver />
+        <Callback />
+      </QueryClientProvider>
+    )
+
+    await waitFor(() => expect(push).toHaveBeenCalledWith("/dashboard"))
+    await act(async () => {
+      answerSigninStatus({ ok: false, status: 400 } as Response)
+      await new Promise((resolve) => setTimeout(resolve, 0))
+    })
+
+    expect(client.getQueryData(["signinStatus"])).toBe(true)
+    expect(client.isFetching({ queryKey: ["signinStatus"] })).toBe(0)
   })
 
   it("shows a loading skeleton while exchanging", () => {

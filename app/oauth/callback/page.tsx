@@ -55,13 +55,14 @@ export default function Callback() {
     }
 
     handlePostCallbackFlow(authorizationCode)
-      .then(() => {
+      .then(async () => {
         // The root layout's sign-in check runs when this page mounts, which is
         // before the POST above sets the session cookie -- so it answers 400
         // and caches a definite "signed out". `staleTime: Infinity` means the
         // push below never re-checks, and the dashboard's route guard reads
         // that stale answer and bounces the user straight to /home. A 200 here
         // means the session exists, so record it.
+        await queryClient.cancelQueries({ queryKey: ["signinStatus"] })
         queryClient.setQueryData(["signinStatus"], true)
         router.push("/dashboard")
       })
