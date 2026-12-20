@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Focusbeacon",
     short_name: "Focusbeacon",
     description:
-      "Focusbeacon helps Focusmate users be more consistent and motivated. Unlock insights from your sessions, track weekly goals, and more.",
+      "Focusbeacon shows Focusmate users their session stats: streaks, hours, weekly goals, and the times of day they work best.",
     start_url: "/",
     display: "standalone",
     icons: [

@@ -4,13 +4,11 @@ import { Text, TextLink } from "@/components/ui/text"
 export default function NotFound() {
   return (
     <div className="mt-4">
-      <Text>Sorry, this page does not exist.</Text>
+      <Text>This page doesn&apos;t exist.</Text>
       <Text>
-        Click{" "}
         <LinkInternal href="/home">
-          <TextLink>here</TextLink>{" "}
+          <TextLink>Back to home</TextLink>
         </LinkInternal>
-        to return home.
       </Text>
     </div>
   )

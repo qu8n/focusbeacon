@@ -8,18 +8,20 @@ import { FadeIn } from "@/components/common/fade-in"
 
 export default function Home() {
   return (
-    <div className="flex flex-col gap-14">
+    <div className="flex flex-col gap-16">
       {sections.map((section, index) => (
         <FadeIn
           key={section.key}
           index={index}
-          // Start out as invisible and 20px below final position
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 8 }}
           animationDefinition={{
-            // Slide up to final position, staggered by index
             opacity: 1,
             y: 0,
-            transition: { delay: index * 0.5, duration: 0.5 },
+            transition: {
+              delay: index * 0.06,
+              duration: 0.4,
+              ease: [0.22, 1, 0.36, 1],
+            },
           }}
         >
           {section.component}

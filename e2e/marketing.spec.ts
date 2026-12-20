@@ -17,7 +17,7 @@ test.describe("the marketing page", () => {
     await page.goto("/home")
 
     await page
-      .getByRole("button", { name: /view your stats for free/i })
+      .getByRole("button", { name: /view your stats/i })
       .first()
       .click()
 

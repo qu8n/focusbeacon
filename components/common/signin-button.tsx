@@ -61,10 +61,7 @@ export function SigninButton({
       <Dialog open={isOpen} onClose={setIsOpen}>
         <DialogTitle>{dialog.title}</DialogTitle>
         <DialogDescription>
-          {dialog.description_normal}{" "}
-          <span className="underline underline-offset-4 decoration-2 decoration-wavy decoration-orange-400">
-            {dialog.description_underlined}
-          </span>
+          {dialog.description}
         </DialogDescription>
         <DialogActions>
           <Button plain onClick={() => setIsOpen(false)}>

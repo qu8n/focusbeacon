@@ -19,12 +19,13 @@ export default function Error({
 
   return (
     <div className="flex flex-col mt-10 text-left items-start">
-      <Text>Something went wrong. Try refreshing the page.</Text>
+      <Text>Something went wrong. Refresh the page.</Text>
       <Text>
-        If that doesn&apos;t work, let us know{" "}
+        If it keeps happening,{" "}
         <LinkExternal href={CONTACT_URL} openInNewTab>
-          <TextLink>here</TextLink>.
+          <TextLink>tell us</TextLink>
         </LinkExternal>
+        .
       </Text>
       <Button className="mt-2" onClick={() => reset()}>
         Refresh the page

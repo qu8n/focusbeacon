@@ -1,45 +1,34 @@
 import { Heading } from "@/components/ui/heading"
 import { hero } from "@/app/home/components/config"
-import { RiArrowRightSLine, RiCheckboxCircleLine } from "@remixicon/react"
-import { Strong, Text } from "@/components/ui/text"
+import { RiArrowRightSLine } from "@remixicon/react"
 import { SigninButton } from "@/components/common/signin-button"
 import { LinkInternal } from "@/components/ui/link-internal"
+import { HeroPreview } from "@/app/home/components/hero-preview"
 
 export function Hero() {
   return (
-    <div className="flex flex-col gap-4 mt-12 items-center">
-      <Heading className="text-3xl font-bold max-w-xs sm:max-w-none text-center">
-        {hero.title}
-      </Heading>
+    <div className="mt-8 grid items-center gap-10 md:grid-cols-2 md:gap-12">
+      <div className="flex flex-col items-start gap-5">
+        <Heading className="text-4xl/[1.1] font-medium tracking-tight sm:text-5xl/[1.08]">
+          {hero.title}
+        </Heading>
 
-      <div className="flex flex-col items-center">
-        {hero.features.map((feature) => {
-          return (
-            <div key={feature} className="inline-flex items-center gap-1">
-              <RiCheckboxCircleLine className="text-stone-600" size={12} />
-              <Text>{feature}</Text>
-            </div>
-          )
-        })}
-      </div>
+        <p className="max-w-md text-lg/7 text-stone-600">{hero.description}</p>
 
-      <div className="flex flex-col sm:flex-row gap-4 items-center">
-        <div className="flex flex-col items-center">
+        <div className="mt-1 flex flex-row items-center gap-5">
           <SigninButton text={hero.buttonText} />
-        </div>
 
-        {/* <Button outline> */}
-        <LinkInternal
-          href="/dashboard/streak?demo=true"
-          className="inline-flex items-center mb-0 hover:opacity-90"
-        >
-          <Strong>
-            <Text>View demo</Text>
-          </Strong>
-          <RiArrowRightSLine color="gray" size={15} />
-        </LinkInternal>
-        {/* </Button> */}
+          <LinkInternal
+            href="/dashboard/streak?demo=true"
+            className="inline-flex items-center gap-0.5 text-sm/6 font-medium text-stone-700 transition-colors hover:text-stone-950"
+          >
+            View demo
+            <RiArrowRightSLine className="text-stone-400" size={16} />
+          </LinkInternal>
+        </div>
       </div>
+
+      <HeroPreview />
     </div>
   )
 }

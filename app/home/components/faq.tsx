@@ -15,14 +15,12 @@ const faq: { question: string; answer: string | ReactNode }[] = [
     question: "Are you affiliated with Focusmate?",
     answer: (
       <section className="space-y-2">
-        <p>Focusbeacon is an unofficial service for Focusmate users.</p>
+        <p>No. Focusbeacon is an unofficial project, separate from Focusmate.</p>
         <p>
-          However, the Focusbeacon app and our sign-in flow were built in close
-          collaboration with a Focusmate software engineer (shoutout to David).
-        </p>
-        <p>
-          We are also the first ever non-commercial service to be granted the{" "}
-          <i>Sign in with Focusmate</i> feature by the Focusmate team.
+          A Focusmate software engineer (thanks, David) worked closely with us
+          on the app and the sign-in flow. Focusbeacon was also the first
+          non-commercial service the Focusmate team let use &ldquo;Sign in with
+          Focusmate&rdquo;.
         </p>
       </section>
     ),
@@ -31,11 +29,11 @@ const faq: { question: string; answer: string | ReactNode }[] = [
     question: "How much does this cost?",
     answer: (
       <p>
-        Focusbeacon is 100% free to use, forever. Please refer to our{" "}
+        Nothing. Focusbeacon is free and will stay free. The{" "}
         <LinkInternal href="/about" className="underline">
           About page
         </LinkInternal>{" "}
-        for more information.
+        explains why.
       </p>
     ),
   },
@@ -44,11 +42,11 @@ const faq: { question: string; answer: string | ReactNode }[] = [
     answer: (
       <p>
         Focusbeacon does not sell your personal data, and stores only a few
-        details about your account. Please refer to our{" "}
+        details about your account. The{" "}
         <LinkInternal href="/privacy" className="underline">
           Privacy page
         </LinkInternal>{" "}
-        for more information.
+        lists each one.
       </p>
     ),
   },
@@ -56,12 +54,10 @@ const faq: { question: string; answer: string | ReactNode }[] = [
 
 export function FAQ() {
   return (
-    <div className="flex flex-col gap-4">
-      <Subheading className="inline-flex items-center mx-auto">
-        Frequently asked questions
-      </Subheading>
+    <div className="flex flex-col gap-2">
+      <Subheading>Frequently asked questions</Subheading>
 
-      <Accordion type="multiple" className="mx-auto w-4/5 sm:w-2/3">
+      <Accordion type="multiple" className="w-full">
         {faq.map((item, index) => (
           <AccordionItem value={`item-${index}`} key={index}>
             <AccordionTrigger>{item.question}</AccordionTrigger>
