@@ -164,7 +164,7 @@ function PageNavButton({
   return (
     <button
       type="button"
-      className="group px-2.5 py-2 text-tremor-default disabled:cursor-not-allowed disabled:opacity-50"
+      className="group px-1.5 py-1.5 text-stone-700 transition-colors first:rounded-l-md last:rounded-r-md hover:bg-stone-950/5 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent sm:py-1"
       onClick={onClick}
       disabled={disabled}
     >

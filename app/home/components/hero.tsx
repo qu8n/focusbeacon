@@ -16,7 +16,7 @@ export function Hero() {
         <p className="max-w-md text-lg/7 text-stone-600">{hero.description}</p>
 
         <div className="mt-1 flex flex-row items-center gap-5">
-          <SigninButton text={hero.buttonText} />
+          <SigninButton text={hero.buttonText} size="lg" />
 
           <LinkInternal
             href="/dashboard/streak?demo=true"

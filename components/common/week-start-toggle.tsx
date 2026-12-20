@@ -34,7 +34,7 @@ export function WeekStartToggle() {
 
   return (
     <>
-      <Button outline onClick={handleOpen}>
+      <Button outline size="sm" onClick={handleOpen}>
         Edit week start
       </Button>
 

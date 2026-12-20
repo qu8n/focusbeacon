@@ -15,9 +15,11 @@ import { SignInStatusContext } from "@/components/common/providers"
 export function SigninButton({
   text,
   className,
+  size,
 }: {
   text: string
   className?: string
+  size?: React.ComponentProps<typeof Button>["size"]
 }) {
   const [isOpen, setIsOpen] = useState(false)
   const router = useRouter()
@@ -39,6 +41,7 @@ export function SigninButton({
       <Button
         color="orange"
         type="button"
+        size={size}
         // The check is one un-retried request, so this is brief. Staying
         // disabled through it means the dialog can never open while the
         // answer is unknown -- otherwise a signed-in user who clicks early

@@ -7,7 +7,7 @@ export function CallToAction() {
     <div className="flex flex-col items-start justify-between gap-4 rounded-xl border border-orange-300/40 bg-orange-300/20 p-6 sm:flex-row sm:items-center">
       <Subheading>{cta.title}</Subheading>
 
-      <SigninButton text={hero.buttonText} />
+      <SigninButton text={hero.buttonText} size="lg" />
     </div>
   )
 }

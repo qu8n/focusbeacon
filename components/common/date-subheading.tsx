@@ -22,17 +22,18 @@ export function DashboardSubheading({
       <div className="flex flex-row items-center justify-between">
         <Strong className="text-base">{title}</Strong>
 
-        <div className="flex flex-row gap-1 items-center">
+        <div className="flex flex-row gap-2 items-center">
           {extraControls}
 
           {takeScreenshot && popoverContent && (
             <Button
               outline
+              size="sm"
               onClick={takeScreenshot}
               disabled={dateRange === undefined}
               aria-label={popoverContent}
               title={popoverContent}
-              className="hidden sm:inline-flex"
+              className="hidden sm:inline-flex sm:size-7 sm:px-0 sm:py-0"
             >
               <RiCameraLine size={16} />
             </Button>

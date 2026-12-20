@@ -98,7 +98,7 @@ export function WeeklyGoal({
 
           <Button
             type="button"
-            className="scale-90 -mr-2"
+            size="sm"
             {...(goal
               ? { outline: true as const }
               : { color: "orange" as const })}

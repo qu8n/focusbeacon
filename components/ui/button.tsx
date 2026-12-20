@@ -7,8 +7,6 @@ const styles = {
   base: [
     // Base
     "relative first-letter:uppercase isolate inline-flex items-center justify-center gap-x-2 rounded-lg border font-medium cursor-pointer",
-    // Sizing
-    "px-[calc(theme(spacing[3.5])-1px)] py-[calc(theme(spacing[2.5])-1px)] sm:px-[calc(theme(spacing.3)-1px)] sm:py-[calc(theme(spacing[1.5])-1px)] sm:text-sm/6",
     // Focus
     "focus:outline-none data-[focus]:outline data-[focus]:outline-2 data-[focus]:outline-offset-2 data-[focus]:outline-blue-500",
     // Disabled
@@ -16,6 +14,11 @@ const styles = {
     // Icon
     "[&>[data-slot=icon]]:-mx-0.5 [&>[data-slot=icon]]:my-0.5 [&>[data-slot=icon]]:size-5 [&>[data-slot=icon]]:shrink-0 [&>[data-slot=icon]]:text-[--btn-icon] [&>[data-slot=icon]]:sm:my-1 [&>[data-slot=icon]]:sm:size-4 forced-colors:[--btn-icon:ButtonText] forced-colors:data-[hover]:[--btn-icon:ButtonText]",
   ],
+  sizes: {
+    sm: "px-[calc(theme(spacing[2.5])-1px)] py-[calc(theme(spacing[1.5])-1px)] text-sm/5 sm:py-[calc(theme(spacing.1)-1px)]",
+    md: "px-[calc(theme(spacing[3.5])-1px)] py-[calc(theme(spacing[2.5])-1px)] sm:px-[calc(theme(spacing.3)-1px)] sm:py-[calc(theme(spacing[1.5])-1px)] sm:text-sm/6",
+    lg: "px-[calc(theme(spacing.5)-1px)] py-[calc(theme(spacing[2.5])-1px)] text-base/6",
+  },
   solid: [
     // Optical border, implemented as the button background to avoid corner artifacts
     "border-transparent bg-[--btn-border]",
@@ -60,18 +63,23 @@ type ButtonProps = (
   | { color?: keyof typeof styles.colors; outline?: never; plain?: never }
   | { color?: never; outline: true; plain?: never }
   | { color?: never; outline?: never; plain: true }
-) & { className?: string; children: React.ReactNode } & (
+) & {
+  size?: keyof typeof styles.sizes
+  className?: string
+  children: React.ReactNode
+} & (
     | Omit<Headless.ButtonProps, "className">
     | Omit<React.ComponentPropsWithoutRef<typeof LinkInternal>, "className">
   )
 
 export const Button = React.forwardRef(function Button(
-  { color, outline, plain, className, children, ...props }: ButtonProps,
+  { color, outline, plain, size = "md", className, children, ...props }: ButtonProps,
   ref: React.ForwardedRef<HTMLElement>
 ) {
   const classes = clsx(
     className,
     styles.base,
+    styles.sizes[size],
     outline
       ? styles.outline
       : plain

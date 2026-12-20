@@ -144,7 +144,7 @@ export function ChartUnitToggle() {
           aria-pressed={unit === option.value}
           onClick={() => setUnit(option.value)}
           className={cx(
-            "rounded px-1.5 py-1 text-xs/4 transition-colors sm:py-0.5",
+            "rounded px-2 py-1.5 text-xs/4 transition-colors sm:py-1",
             unit === option.value
               ? "bg-white text-stone-700 shadow-sm"
               : "text-stone-400 hover:text-stone-600"
