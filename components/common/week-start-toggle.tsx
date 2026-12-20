@@ -34,15 +34,14 @@ export function WeekStartToggle() {
 
   return (
     <>
-      <Button outline onClick={handleOpen} className="scale-90">
+      <Button outline onClick={handleOpen}>
         Edit week start
       </Button>
 
-      <Dialog open={dialogIsOpen} onClose={setDialogIsOpen}>
-        <DialogTitle>Select the starting day of the week</DialogTitle>
+      <Dialog open={dialogIsOpen} onClose={setDialogIsOpen} size="sm">
+        <DialogTitle>First day of the week</DialogTitle>
         <DialogDescription>
-          Choose which day your week starts on. This affects how weekly stats
-          are calculated.
+          Weekly stats and the weekly streak count from this day.
         </DialogDescription>
         <DialogBody>
           <SegmentedToggle
@@ -56,7 +55,7 @@ export function WeekStartToggle() {
             Cancel
           </Button>
           <Button onClick={handleSave} color="orange">
-            Submit
+            Save
           </Button>
         </DialogActions>
       </Dialog>

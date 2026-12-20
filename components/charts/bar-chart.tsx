@@ -844,7 +844,9 @@ const BarChart = React.forwardRef<HTMLDivElement, BarChartProps>(
                     offset={10}
                     className="fill-foreground"
                     fontSize={12}
-                    formatter={(label: any) => (label === 0 ? "" : label)}
+                    formatter={(label: any) =>
+                      label === 0 ? "" : valueFormatter(label)
+                    }
                   />
                 )}
 

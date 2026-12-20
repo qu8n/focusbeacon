@@ -4,9 +4,11 @@ import {
   AvailableChartColors,
   chartColors,
   constructCategoryColors,
+  formatHours,
   getColorClassName,
   getYAxisDomain,
   hasOnlyOneValueForKey,
+  sessionCountsToHours,
 } from "@/lib/chart-utils"
 
 describe("constructCategoryColors", () => {
@@ -119,5 +121,48 @@ describe("hasOnlyOneValueForKey", () => {
     const row = Object.create({ a: 99 })
     row.b = 1
     expect(hasOnlyOneValueForKey([row, { a: 1 }], "a")).toBe(true)
+  })
+})
+
+describe("sessionCountsToHours", () => {
+  it("weights each duration by its length", () => {
+    const rows = sessionCountsToHours([
+      { start_period_str: "Jan", "25m": 12, "50m": 6, "75m": 4 },
+    ])
+    expect(rows).toEqual([
+      { start_period_str: "Jan", "25m": 5, "50m": 5, "75m": 5 },
+    ])
+  })
+
+  it("leaves absent durations absent", () => {
+    const rows = sessionCountsToHours([{ start_date: "Jan 1, 2026", "50m": 3 }])
+    expect(rows).toEqual([{ start_date: "Jan 1, 2026", "50m": 2.5 }])
+  })
+
+  it("does not mutate its input", () => {
+    const input = [{ start_period_str: "Jan", "25m": 12 }]
+    sessionCountsToHours(input)
+    expect(input[0]["25m"]).toBe(12)
+  })
+})
+
+describe("formatHours", () => {
+  it("rounds down to a whole hour", () => {
+    expect(formatHours(4.6)).toBe("4h")
+    expect(formatHours((7 * 25) / 60)).toBe("2h")
+  })
+
+  it("keeps a whole number of hours built from session counts", () => {
+    expect(formatHours((12 * 25) / 60)).toBe("5h")
+    expect(formatHours((6 * 50) / 60)).toBe("5h")
+  })
+
+  it("does not show a short session as zero", () => {
+    expect(formatHours(25 / 60)).toBe("<1h")
+    expect(formatHours(0)).toBe("0h")
+  })
+
+  it("groups thousands", () => {
+    expect(formatHours(1250.9)).toBe("1,250h")
   })
 })

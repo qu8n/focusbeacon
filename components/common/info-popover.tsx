@@ -1,36 +1,61 @@
-// We're using popover instead of tooltip because the tooltip
-// by design (of Radix UI) does not work on mobile devices
-
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover"
-import { Text } from "@/components/ui/text"
 import { RiInformation2Line } from "@remixicon/react"
-import { useEffect, useState } from "react"
-
-const popoverAutoCloseDelay = 3500
+import { useState } from "react"
 
 export function InfoPopover({ children }: { children: string }) {
-  const [open, setOpen] = useState(false)
+  const [hovered, setHovered] = useState(false)
+  const [focused, setFocused] = useState(false)
+  const [pinned, setPinned] = useState(false)
+  const open = hovered || focused || pinned
 
-  useEffect(() => {
-    if (open) {
-      const timer = setTimeout(() => {
-        setOpen(false)
-      }, popoverAutoCloseDelay)
-      return () => clearTimeout(timer)
-    }
-  }, [open])
+  const dismiss = () => {
+    setHovered(false)
+    setFocused(false)
+    setPinned(false)
+  }
 
   return (
-    <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger className="rounded-md hover:bg-stone-200 p-1">
-        <RiInformation2Line size={16} color="gray" />
+    <Popover
+      open={open}
+      onOpenChange={(next) => (next ? setPinned(true) : dismiss())}
+    >
+      <PopoverTrigger
+        aria-label="More information"
+        aria-description={children}
+        aria-haspopup={undefined}
+        aria-expanded={undefined}
+        aria-controls={undefined}
+        className="rounded-md p-1 text-stone-400 transition-colors hover:bg-stone-950/5 hover:text-stone-600"
+        onPointerEnter={(event) => {
+          if (event.pointerType === "mouse") setHovered(true)
+        }}
+        onPointerLeave={() => setHovered(false)}
+        onFocus={(event) => {
+          if (event.currentTarget.matches(":focus-visible")) setFocused(true)
+        }}
+        onBlur={() => {
+          setFocused(false)
+          setPinned(false)
+        }}
+        onClick={(event) => {
+          if (open && !pinned) event.preventDefault()
+        }}
+      >
+        <RiInformation2Line size={14} />
       </PopoverTrigger>
-      <PopoverContent className="bg-white">
-        <Text>{children}</Text>
+      <PopoverContent
+        side="top"
+        role="tooltip"
+        aria-hidden
+        onOpenAutoFocus={(event) => event.preventDefault()}
+        onCloseAutoFocus={(event) => event.preventDefault()}
+        className="pointer-events-none w-auto max-w-64 rounded-lg border-stone-950/10 bg-[#FDFDFA] px-3 py-2 text-xs/5 text-stone-600 shadow-md"
+      >
+        {children}
       </PopoverContent>
     </Popover>
   )

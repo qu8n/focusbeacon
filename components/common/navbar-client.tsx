@@ -62,7 +62,7 @@ export function NavbarClient() {
     onError: () => {
       toast({
         description:
-          "We couldn't sign you out. Your session may still be active — please try again.",
+          "We couldn't sign you out, so your session may still be active. Try again.",
         className: "bg-red-50 border border-red-400 text-red-700",
       })
     },

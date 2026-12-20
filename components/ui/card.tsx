@@ -12,11 +12,21 @@ interface CardProps extends React.ComponentPropsWithoutRef<"div"> {
   title?: string
   subtitle?: string
   popoverContent?: string
+  action?: ReactNode
 }
 
 const Card = forwardRef<HTMLDivElement, CardProps>(
   (
-    { className, asChild, icon, title, subtitle, popoverContent, ...props },
+    {
+      className,
+      asChild,
+      icon,
+      title,
+      subtitle,
+      popoverContent,
+      action,
+      ...props
+    },
     forwardedRef
   ) => {
     const Component = asChild ? Slot : "div"
@@ -24,7 +34,7 @@ const Card = forwardRef<HTMLDivElement, CardProps>(
       <Component
         ref={forwardedRef}
         className={cx(
-          "relative w-full rounded-md border p-6 text-left shadow-sm",
+          "relative w-full rounded-xl border p-6 text-left shadow-sm",
           "bg-[#FDFDFA]",
           "border-stone-200",
           className
@@ -32,20 +42,21 @@ const Card = forwardRef<HTMLDivElement, CardProps>(
         {...props}
       >
         {title && (
-          <div className="mb-1 flex flex-row gap-1 items-center">
+          <div className="mb-1 flex flex-row items-center gap-1">
             {icon}
-            <div className="flex flex-col w-full">
-              <div className="flex flex-row items-center justify-between">
-                <Text>
-                  <Strong>{title}</Strong>
-                </Text>
-                {popoverContent ? (
-                  <InfoPopover>{popoverContent}</InfoPopover>
-                ) : null}
+            <div className="flex w-full min-w-0 flex-col">
+              <div className="flex flex-row items-center justify-between gap-3">
+                <div className="flex min-w-0 flex-row items-center gap-0.5">
+                  <Text>
+                    <Strong>{title}</Strong>
+                  </Text>
+                  {popoverContent ? (
+                    <InfoPopover>{popoverContent}</InfoPopover>
+                  ) : null}
+                </div>
+                {action}
               </div>
-              <Text>
-                <span>{subtitle}</span>
-              </Text>
+              {subtitle ? <Text>{subtitle}</Text> : null}
             </div>
           </div>
         )}

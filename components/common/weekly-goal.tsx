@@ -225,7 +225,7 @@ function GoalUpdateDialog({
     },
     onError: () => {
       toast({
-        description: "We couldn't save your goal. Please try again.",
+        description: "We couldn't save your goal. Try again.",
         className: "bg-red-50 border border-red-400 text-red-700",
       })
     },
@@ -247,8 +247,8 @@ function GoalUpdateDialog({
     <Dialog open={dialogIsOpen} onClose={setDialogIsOpen}>
       <DialogTitle>Weekly goal</DialogTitle>
       <DialogDescription>
-        What would you like to aim for this week? You can change this at any
-        time. 0 means no goal.
+        Set a target for the week. You can change it at any time. Enter 0 for no
+        goal.
       </DialogDescription>
       <DialogBody className="flex flex-col gap-5">
         <SegmentedToggle
@@ -297,10 +297,10 @@ function GoalUpdateDialog({
           {isPending ? (
             <div className="inline-flex items-center">
               <LoaderIcon />
-              Submitting<span className="tracking-wider">...</span>
+              Saving<span className="tracking-wider">...</span>
             </div>
           ) : (
-            <span>Submit</span>
+            <span>Save</span>
           )}
         </Button>
       </DialogActions>

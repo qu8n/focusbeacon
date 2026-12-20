@@ -360,9 +360,18 @@ class TestPunctualityPie:
         ])
         result = calc_punctuality_pie_data(sessions)
         assert result["data"] == [
-            {"punctuality": "On time", "amount": 2},
-            {"punctuality": "Late", "amount": 1},
+            {"punctuality": "On time", "amount": 2, "hours": 0.8},
+            {"punctuality": "Late", "amount": 1, "hours": 0.4},
         ]
+
+    def test_weighs_each_slice_by_the_time_spent_in_its_sessions(self):
+        sessions = make_sessions([
+            day("2027-03-01", joined=0, duration=75),
+            day("2027-03-02", joined=300, duration=50),
+            day("2027-03-03", joined=None, duration=75),
+        ])
+        result = calc_punctuality_pie_data(sessions)
+        assert [entry["hours"] for entry in result["data"]] == [1.2, 0.8]
 
     def test_a_late_booking_counts_from_when_it_was_booked(self):
         """The mirror of the history table's rule: a session booked into a
@@ -374,8 +383,8 @@ class TestPunctualityPie:
         ])
         result = calc_punctuality_pie_data(sessions)
         assert result["data"] == [
-            {"punctuality": "On time", "amount": 1},
-            {"punctuality": "Late", "amount": 1},
+            {"punctuality": "On time", "amount": 1, "hours": 0.4},
+            {"punctuality": "Late", "amount": 1, "hours": 0.4},
         ]
 
     def test_a_late_booking_does_not_skew_the_average(self):

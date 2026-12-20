@@ -1,6 +1,4 @@
-import { cx } from "@/lib/tw-class-merge"
 import "./globals.css"
-import { GeistSans } from "geist/font/sans"
 import { StackedLayout } from "@/components/common/stacked-layout"
 import {
   Navbar,
@@ -48,13 +46,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cx(GeistSans.className, "antialiased bg-[#F3F1EB]")}
+      className="antialiased bg-[#F3F1EB]"
     >
       <body>
         <Providers>
           <StackedLayout
             navbar={
-              <Navbar className="max-w-4xl mx-auto">
+              <Navbar className="max-w-5xl mx-auto">
                 <NavbarItem>
                   <Logo />
                 </NavbarItem>

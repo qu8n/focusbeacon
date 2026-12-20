@@ -59,7 +59,7 @@ describe("changing the week start", () => {
     const dialog = await openDialog()
 
     await userEvent.click(within(dialog).getByRole("button", { name: "Sunday" }))
-    await userEvent.click(within(dialog).getByRole("button", { name: /submit/i }))
+    await userEvent.click(within(dialog).getByRole("button", { name: /^sav/i }))
 
     await waitFor(() =>
       expect(screen.getByTestId("current")).toHaveTextContent("sunday")
@@ -72,7 +72,7 @@ describe("changing the week start", () => {
     const dialog = await openDialog()
 
     await userEvent.click(within(dialog).getByRole("button", { name: "Sunday" }))
-    await userEvent.click(within(dialog).getByRole("button", { name: /submit/i }))
+    await userEvent.click(within(dialog).getByRole("button", { name: /^sav/i }))
 
     await waitFor(() =>
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
@@ -121,7 +121,7 @@ describe("changing the week start", () => {
     const dialog = await openDialog()
 
     await userEvent.click(within(dialog).getByRole("button", { name: "Sunday" }))
-    await userEvent.click(within(dialog).getByRole("button", { name: /submit/i }))
+    await userEvent.click(within(dialog).getByRole("button", { name: /^sav/i }))
 
     await waitFor(() =>
       expect(screen.getByTestId("current")).toHaveTextContent("sunday")

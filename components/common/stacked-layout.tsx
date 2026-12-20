@@ -12,13 +12,13 @@ export function StackedLayout({
   footer: ReactNode
 }>) {
   return (
-    <div className="relative flex flex-col w-full max-w-4xl mx-auto isolate min-h-svh">
+    <div className="relative flex flex-col w-full max-w-5xl mx-auto isolate min-h-svh">
       {/* Navbar */}
       <header className="flex items-center px-4 my-2">{navbar}</header>
       <Divider className="mx-6" />
 
       {/* Content */}
-      <main className="px-8 mt-6 grow">
+      <main className="px-6 mt-6 grow">
         <div className="mx-auto">{children}</div>
       </main>
 

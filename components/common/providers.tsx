@@ -5,6 +5,7 @@ import { createContext, Suspense } from "react"
 import { useSearchParams } from "next/navigation"
 import { useGetSigninStatus } from "@/hooks/use-get-signin-status"
 import { WeekStartProvider } from "@/contexts/week-start-context"
+import { ChartUnitProvider } from "@/contexts/chart-unit-context"
 
 const queryClient = new QueryClient()
 
@@ -39,7 +40,7 @@ function CustomProviders({ children }: { children: React.ReactNode }) {
     >
       <DemoModeContext.Provider value={demoMode}>
         <WeekStartProvider>
-          {children}
+          <ChartUnitProvider>{children}</ChartUnitProvider>
         </WeekStartProvider>
       </DemoModeContext.Provider>
     </SignInStatusContext.Provider>

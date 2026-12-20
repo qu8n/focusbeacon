@@ -168,7 +168,7 @@ describe("the goal dialog", () => {
     const input = within(dialog).getByRole("spinbutton")
     await userEvent.clear(input)
     await userEvent.type(input, "20")
-    await userEvent.click(within(dialog).getByRole("button", { name: /submit/i }))
+    await userEvent.click(within(dialog).getByRole("button", { name: /^sav/i }))
 
     await waitFor(() =>
       expect(fetchMock).toHaveBeenCalledWith(
@@ -194,7 +194,7 @@ describe("the goal dialog", () => {
     await userEvent.type(hours, "8")
     await userEvent.clear(minutes)
     await userEvent.type(minutes, "15")
-    await userEvent.click(within(dialog).getByRole("button", { name: /submit/i }))
+    await userEvent.click(within(dialog).getByRole("button", { name: /^sav/i }))
 
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2))
     const body = JSON.parse(fetchMock.mock.calls.at(-1)![1].body)
@@ -230,7 +230,7 @@ describe("the server-sent limits", () => {
       await within(dialog).findByText(/can't exceed 336 sessions/i)
     ).toBeInTheDocument()
     expect(
-      within(dialog).getByRole("button", { name: /submit/i })
+      within(dialog).getByRole("button", { name: /^sav/i })
     ).toBeDisabled()
   })
 
@@ -265,7 +265,7 @@ describe("the server-sent limits", () => {
       within(dialog).queryByText(/can't exceed/i)
     ).not.toBeInTheDocument()
     expect(
-      within(dialog).getByRole("button", { name: /submit/i })
+      within(dialog).getByRole("button", { name: /^sav/i })
     ).toBeEnabled()
   })
 
@@ -278,7 +278,7 @@ describe("the server-sent limits", () => {
     await userEvent.clear(input)
     await userEvent.type(input, "999")
     await userEvent.click(
-      within(dialog).getByRole("button", { name: /submit/i })
+      within(dialog).getByRole("button", { name: /^sav/i })
     )
 
     expect(fetchMock).toHaveBeenCalledTimes(1) // still just the initial GET
@@ -293,7 +293,7 @@ describe("when saving fails", () => {
 
     fetchMock.mockResolvedValue({ ok: false, status: 500, json: async () => ({}) })
     await userEvent.click(
-      within(dialog).getByRole("button", { name: /submit/i })
+      within(dialog).getByRole("button", { name: /^sav/i })
     )
 
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2))

@@ -17,9 +17,9 @@ export function Heading({ className, level = 1, ...props }: HeadingProps) {
     <Element
       {...props}
       className={cx(
-        className,
         fraunces.className,
-        "text-3xl/8 first-letter:uppercase font-semibold text-stone-950 sm:text-2xl/8"
+        "text-3xl/8 first-letter:uppercase font-semibold text-stone-950 sm:text-2xl/8",
+        className
       )}
     />
   )
@@ -32,8 +32,8 @@ export function Subheading({ className, level = 2, ...props }: HeadingProps) {
     <Element
       {...props}
       className={cx(
-        className,
-        "text-md/7 font-medium text-stone-950 sm:text-sm/6"
+        "text-base/7 font-medium text-stone-950 sm:text-sm/6",
+        className
       )}
     />
   )

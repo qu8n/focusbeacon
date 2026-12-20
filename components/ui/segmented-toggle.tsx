@@ -14,7 +14,7 @@ export function SegmentedToggle<T extends string>({
   onChange: (value: T) => void
 }) {
   return (
-    <div className="flex gap-3">
+    <div className="flex rounded-lg bg-stone-950/5 p-1">
       {options.map((option) => (
         <button
           key={option.value}
@@ -25,10 +25,10 @@ export function SegmentedToggle<T extends string>({
           aria-pressed={value === option.value}
           onClick={() => onChange(option.value)}
           className={cx(
-            "flex-1 py-2 px-4 rounded-lg transition-colors text-base/6 sm:text-sm/6",
+            "flex-1 rounded-md px-4 py-2 text-base/6 transition-colors sm:py-1 sm:text-sm/6",
             value === option.value
-              ? "bg-orange-300/80 text-orange-950 font-medium shadow-sm"
-              : "border border-stone-950/10 bg-white text-stone-500 hover:bg-orange-50 hover:text-orange-900"
+              ? "bg-[#FDFDFA] font-medium text-stone-950 shadow-sm"
+              : "text-stone-500 hover:text-stone-800"
           )}
         >
           {option.label}

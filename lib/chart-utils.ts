@@ -107,3 +107,30 @@ export function hasOnlyOneValueForKey(
 
   return true
 }
+
+const SESSION_MINUTES: Record<string, number> = {
+  "25m": 25,
+  "50m": 50,
+  "75m": 75,
+}
+
+export type ChartUnit = "sessions" | "hours"
+
+export function sessionCountsToHours<T extends Record<string, any>>(
+  rows: T[]
+): T[] {
+  return rows.map((row) => {
+    const converted: Record<string, any> = { ...row }
+    for (const [category, minutes] of Object.entries(SESSION_MINUTES)) {
+      if (category in row) {
+        converted[category] = (row[category] * minutes) / 60
+      }
+    }
+    return converted as T
+  })
+}
+
+export function formatHours(value: number) {
+  if (value > 0 && value < 1) return "<1h"
+  return `${Math.floor(value + 1e-9).toLocaleString("en-US")}h`
+}

@@ -532,13 +532,14 @@ def calc_punctuality_pie_data(sessions: pd.DataFrame):
     return {
         "data": [
             {
-                "punctuality": "On time",
-                "amount": len(sessions[sessions['join_start_diff'] <= late_s])
-            },
-            {
-                "punctuality": "Late",
-                "amount": len(sessions[sessions['join_start_diff'] > late_s])
+                "punctuality": label,
+                "amount": len(bucket),
+                "hours": ms_to_h_decimal(bucket['duration'].sum()),
             }
+            for label, bucket in (
+                ("On time", sessions[sessions['join_start_diff'] <= late_s]),
+                ("Late", sessions[sessions['join_start_diff'] > late_s]),
+            )
         ],
         "avg": format_seconds(avg_join_start_diff),
         "median": format_seconds(median_join_start_diff)

@@ -108,6 +108,47 @@ test.describe("the demo dashboard", () => {
   })
 })
 
+test.describe("the sessions and hours toggle", () => {
+  test("switches every chart on the page to hours", async ({ page }) => {
+    await page.goto("/dashboard/month?demo=true")
+    await expect(page.getByText("Breakdown by month")).toBeVisible()
+    const hoursButtons = page.getByRole("button", { name: "Hours" })
+    await expect(hoursButtons).toHaveCount(5)
+
+    await hoursButtons.nth(1).click()
+
+    for (const button of await hoursButtons.all()) {
+      await expect(button).toHaveAttribute("aria-pressed", "true")
+    }
+    const totals = await page
+      .locator(".recharts-wrapper")
+      .nth(1)
+      .locator(".recharts-label-list text")
+      .allTextContents()
+    expect(totals.length).toBeGreaterThan(0)
+    for (const total of totals) {
+      expect(total).toMatch(/^(<1|[\d,]+)h$/)
+    }
+    await expect(page.getByText(/^(<1|[\d,]+)h \(\d+%\)$/)).toHaveCount(4)
+  })
+
+  test("remembers the choice across pages and reloads", async ({ page }) => {
+    await page.goto("/dashboard/lifetime?demo=true")
+    await page.getByRole("button", { name: "Hours" }).first().click()
+    await expect(page.locator("path.recharts-area-area")).toHaveCount(3)
+
+    await page.goto("/dashboard/streak?demo=true")
+
+    await expect(page.getByText(/hours in the last year$/)).toBeVisible()
+    await expect(
+      page.getByRole("button", { name: "Hours" }).first()
+    ).toHaveAttribute("aria-pressed", "true")
+
+    await page.getByRole("button", { name: "Sessions" }).first().click()
+    await expect(page.getByText(/sessions in the last year$/)).toBeVisible()
+  })
+})
+
 test.describe("navigation", () => {
   test("moves between tabs and stays in demo mode", async ({ page }) => {
     await page.goto("/dashboard/streak?demo=true")
@@ -148,7 +189,7 @@ test.describe("the week start preference", () => {
 
     await page.getByRole("button", { name: /edit week start/i }).click()
     await page.getByRole("button", { name: "Sunday" }).click()
-    await page.getByRole("button", { name: /submit/i }).click()
+    await page.getByRole("button", { name: "Save" }).click()
 
     await expect(subheading).toContainText("Sunday")
   })
@@ -157,7 +198,7 @@ test.describe("the week start preference", () => {
     await page.goto("/dashboard/week?demo=true")
     await page.getByRole("button", { name: /edit week start/i }).click()
     await page.getByRole("button", { name: "Sunday" }).click()
-    await page.getByRole("button", { name: /submit/i }).click()
+    await page.getByRole("button", { name: "Save" }).click()
     await expect(page.getByText(/^Sunday,/).first()).toBeVisible()
 
     await page.reload()

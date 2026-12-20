@@ -23,12 +23,12 @@ export function Stat({
     <div>
       {children}
 
-      <div className="flex flex-row items-center gap-4">
-        <div className="font-semibold text-3xl/8 sm:text-2xl/8">
+      <div className="flex flex-row flex-wrap items-center gap-x-3 gap-y-1">
+        <div className="font-semibold tabular-nums text-3xl/8 sm:text-2xl/8">
           {value?.toLocaleString()}
         </div>
 
-        <div className="text-sm/6 sm:text-xs/6">
+        <div className="whitespace-nowrap tabular-nums text-sm/6 sm:text-xs/6">
           {changeStr && <Badge color={changeBadgeColor}>{changeStr}</Badge>}{" "}
           {changeText && <span className="text-stone-500">{changeText}</span>}
         </div>

@@ -1,10 +1,9 @@
-import { RiEmotionHappyLine } from "@remixicon/react"
+import { Text } from "@/components/ui/text"
 
 export function ZeroSessions() {
   return (
-    <div className="inline-flex gap-1 items-center">
-      <span>Please try again when you have at least one session</span>
-      <RiEmotionHappyLine className="text-stone-600" size={20} />
-    </div>
+    <Text>
+      No sessions yet. Come back after you finish your first Focusmate session.
+    </Text>
   )
 }

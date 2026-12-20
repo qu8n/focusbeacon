@@ -417,11 +417,12 @@ export function formatSeconds(value: number): string {
 }
 
 export function calcPunctualityPieData(sessions: DemoSession[]) {
-  const deltas: number[] = []
+  const joined: { delta: number; session: DemoSession }[] = []
   sessions.forEach((session) => {
     const delta = joinDeltaFromJoinable(session)
-    if (delta !== null) deltas.push(delta)
+    if (delta !== null) joined.push({ delta, session })
   })
+  const deltas = joined.map((entry) => entry.delta)
 
   const sorted = deltas.slice().sort((a, b) => a - b)
   const mean = deltas.length
@@ -435,16 +436,20 @@ export function calcPunctualityPieData(sessions: DemoSession[]) {
       : (sorted[middle - 1] + sorted[middle]) / 2
 
   const lateSeconds = ON_TIME_GRACE_SECONDS
+  const slice = (punctuality: string, isMember: (delta: number) => boolean) => {
+    const bucket = joined
+      .filter((entry) => isMember(entry.delta))
+      .map((entry) => entry.session)
+    return {
+      punctuality,
+      amount: bucket.length,
+      hours: msToHDecimal(totalDurationMs(bucket)),
+    }
+  }
   return {
     data: [
-      {
-        punctuality: "On time",
-        amount: deltas.filter((delta) => delta <= lateSeconds).length,
-      },
-      {
-        punctuality: "Late",
-        amount: deltas.filter((delta) => delta > lateSeconds).length,
-      },
+      slice("On time", (delta) => delta <= lateSeconds),
+      slice("Late", (delta) => delta > lateSeconds),
     ],
     avg: formatSeconds(mean),
     median: formatSeconds(median),

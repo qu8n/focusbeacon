@@ -2,8 +2,6 @@ import { Strong, Text } from "@/components/ui/text"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Button } from "../ui/button"
 import { RiCameraLine } from "@remixicon/react"
-import { InfoPopover } from "./info-popover"
-import { useBreakpoint } from "@/hooks/use-breakpoint"
 import { cx } from "@/lib/tw-class-merge"
 
 export function DashboardSubheading({
@@ -19,8 +17,6 @@ export function DashboardSubheading({
   popoverContent?: string
   extraControls?: React.ReactNode
 }) {
-  const { isAboveSm } = useBreakpoint("sm")
-
   return (
     <div className="sm:col-span-6">
       <div className="flex flex-row items-center justify-between">
@@ -29,18 +25,17 @@ export function DashboardSubheading({
         <div className="flex flex-row gap-1 items-center">
           {extraControls}
 
-          {isAboveSm && takeScreenshot && popoverContent && (
-            <>
-              <Button
-                outline
-                onClick={takeScreenshot}
-                disabled={dateRange === undefined}
-              >
-                <RiCameraLine size={16} />
-              </Button>
-
-              <InfoPopover>{popoverContent}</InfoPopover>
-            </>
+          {takeScreenshot && popoverContent && (
+            <Button
+              outline
+              onClick={takeScreenshot}
+              disabled={dateRange === undefined}
+              aria-label={popoverContent}
+              title={popoverContent}
+              className="hidden sm:inline-flex"
+            >
+              <RiCameraLine size={16} />
+            </Button>
           )}
         </div>
       </div>

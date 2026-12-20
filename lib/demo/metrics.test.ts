@@ -484,9 +484,18 @@ describe("calcPunctualityPieData", () => {
       session("2027-03-03", { joinDelta: 300 }),
     ])
     expect(result.data).toEqual([
-      { punctuality: "On time", amount: 2 },
-      { punctuality: "Late", amount: 1 },
+      { punctuality: "On time", amount: 2, hours: 0.8 },
+      { punctuality: "Late", amount: 1, hours: 0.4 },
     ])
+  })
+
+  it("weighs each slice by the time spent in its sessions", () => {
+    const result = calcPunctualityPieData([
+      session(MONDAY, { joinDelta: 0, duration: "75m" }),
+      session("2027-03-02", { joinDelta: 300, duration: "50m" }),
+      session("2027-03-03", { joinDelta: null, duration: "75m" }),
+    ])
+    expect(result.data.map((entry) => entry.hours)).toEqual([1.2, 0.8])
   })
 
   it("judges a late booking from when it was booked", () => {
@@ -495,8 +504,8 @@ describe("calcPunctualityPieData", () => {
       session("2027-03-02", { joinDelta: 435 }),
     ])
     expect(result.data).toEqual([
-      { punctuality: "On time", amount: 1 },
-      { punctuality: "Late", amount: 1 },
+      { punctuality: "On time", amount: 1, hours: 0.4 },
+      { punctuality: "Late", amount: 1, hours: 0.4 },
     ])
   })
 
