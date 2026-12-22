@@ -1,4 +1,32 @@
-# Exlude these directories from GitHub Linguist as they mostly contain
-# reusable components from TailwindUI, Tremor, and shadcn/ui.
-app/** linguist-vendored
-components/** linguist-vendored
+# Make GitHub's language stats reflect the app's core logic. Library code is
+# marked as vendored. Our own code that isn't core logic is marked as not
+# detectable, which leaves it out without calling it third-party.
+
+# Library code: adapted from Tremor, TailwindUI, and shadcn/ui.
+components/ui/** linguist-vendored
+components/charts/area-chart.tsx linguist-vendored
+components/charts/bar-chart.tsx linguist-vendored
+components/charts/donut-chart.tsx linguist-vendored
+hooks/use-toast.tsx linguist-vendored
+hooks/use-on-window-resize.ts linguist-vendored
+
+# UI: our own pages and components. The app/** rule also matches the API
+# routes, which are logic, so app/api/** adds them back.
+app/** -linguist-detectable
+app/api/** linguist-detectable
+components/** -linguist-detectable
+
+# Demo mode: fake data and the scripts that generate and check it.
+lib/demo/** -linguist-detectable
+scripts/** -linguist-detectable
+
+# Tests, in both Python and TypeScript.
+tests/** -linguist-detectable
+*.test.ts -linguist-detectable
+*.test.tsx -linguist-detectable
+*.spec.ts -linguist-detectable
+vitest.setup.ts -linguist-detectable
+
+# Generated files: GitHub also collapses these in PR diffs.
+types/supabase.ts linguist-generated
+lib/demo/fixture.json linguist-generated
