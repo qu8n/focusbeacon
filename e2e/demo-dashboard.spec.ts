@@ -149,6 +149,43 @@ test.describe("the sessions and hours toggle", () => {
   })
 })
 
+test.describe("the card header on mobile", () => {
+  test.use({ viewport: { width: 320, height: 800 } })
+
+  test("puts the toggle below the title and the info icon after its last word", async ({
+    page,
+  }) => {
+    await page.goto("/dashboard/month?demo=true")
+    const title = page.getByText("Breakdown by hour of the day")
+    await expect(title).toBeVisible()
+    const header = title.locator("xpath=../..")
+
+    const titleBox = (await title.locator("xpath=..").boundingBox())!
+    const toggleBox = (await header
+      .getByRole("group", { name: "Chart unit" })
+      .boundingBox())!
+    expect(toggleBox.y).toBeGreaterThanOrEqual(titleBox.y + titleBox.height)
+
+    const iconBox = (await title
+      .getByRole("button", { name: "More information" })
+      .boundingBox())!
+    const lastWordBox = await title.evaluate((element) => {
+      const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
+      let last: Node = element
+      while (walker.nextNode()) last = walker.currentNode
+      const range = document.createRange()
+      range.selectNodeContents(last)
+      const { right, top, bottom } = range.getBoundingClientRect()
+      return { right, middle: (top + bottom) / 2 }
+    })
+    expect(iconBox.x - lastWordBox.right).toBeGreaterThanOrEqual(0)
+    expect(iconBox.x - lastWordBox.right).toBeLessThan(6)
+    expect(
+      Math.abs(iconBox.y + iconBox.height / 2 - lastWordBox.middle)
+    ).toBeLessThan(4)
+  })
+})
+
 test.describe("navigation", () => {
   test("moves between tabs and stays in demo mode", async ({ page }) => {
     await page.goto("/dashboard/streak?demo=true")

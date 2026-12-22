@@ -15,6 +15,25 @@ interface CardProps extends React.ComponentPropsWithoutRef<"div"> {
   action?: ReactNode
 }
 
+function TitleWithPopover({
+  title,
+  popoverContent,
+}: {
+  title: string
+  popoverContent: string
+}) {
+  const lastWordStart = title.lastIndexOf(" ") + 1
+  return (
+    <>
+      {title.slice(0, lastWordStart)}
+      <span className="inline-flex items-center gap-0.5 whitespace-nowrap">
+        {title.slice(lastWordStart)}
+        <InfoPopover>{popoverContent}</InfoPopover>
+      </span>
+    </>
+  )
+}
+
 const Card = forwardRef<HTMLDivElement, CardProps>(
   (
     {
@@ -45,15 +64,19 @@ const Card = forwardRef<HTMLDivElement, CardProps>(
           <div className="mb-1 flex flex-row items-center gap-1">
             {icon}
             <div className="flex w-full min-w-0 flex-col">
-              <div className="flex flex-row items-center justify-between gap-3">
-                <div className="flex min-w-0 flex-row items-center gap-0.5">
-                  <Text>
-                    <Strong>{title}</Strong>
-                  </Text>
-                  {popoverContent ? (
-                    <InfoPopover>{popoverContent}</InfoPopover>
-                  ) : null}
-                </div>
+              <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+                <Text>
+                  <Strong>
+                    {popoverContent ? (
+                      <TitleWithPopover
+                        title={title}
+                        popoverContent={popoverContent}
+                      />
+                    ) : (
+                      title
+                    )}
+                  </Strong>
+                </Text>
                 {action}
               </div>
               {subtitle ? <Text>{subtitle}</Text> : null}
